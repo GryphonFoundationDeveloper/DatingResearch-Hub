@@ -6,115 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Welcome to DatingResearch. Explore our platform, policies, and commitment to a thoughtful dating experience.">
   <title>DatingResearch | Welcome</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: #263247;
-      background: #f7f8fc;
-      line-height: 1.6;
-    }
-
-    header {
-      background: #ffffff;
-      padding: 20px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      border-bottom: 1px solid #e7eaf0;
-    }
-
-    .logo {
-      font-size: 23px;
-      font-weight: bold;
-      color: #344b83;
-    }
-
-    nav a {
-      color: #344b83;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 14px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 100px 20px;
-      background: linear-gradient(135deg, #edf1ff, #ffffff);
-    }
-
-    .hero h1 {
-      font-size: clamp(36px, 6vw, 54px);
-      margin: 0 0 18px;
-      color: #263b70;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto 30px;
-      font-size: 18px;
-      color: #596579;
-    }
-
-    .button {
-      display: inline-block;
-      background: #405da5;
-      color: white;
-      padding: 12px 25px;
-      border-radius: 7px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .section {
-      max-width: 950px;
-      margin: 55px auto;
-      padding: 0 22px;
-      text-align: center;
-    }
-
-    .section h2 { color: #263b70; }
-
-    .links {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 18px;
-      margin-top: 25px;
-    }
-
-    .link-card {
-      background: white;
-      padding: 25px;
-      border: 1px solid #e7eaf0;
-      border-radius: 10px;
-      text-decoration: none;
-      color: #344b83;
-      font-weight: bold;
-    }
-
-    footer {
-      margin-top: 70px;
-      padding: 28px 20px;
-      background: #263b70;
-      color: white;
-      text-align: center;
-      font-size: 14px;
-    }
-
-    footer a {
-      color: white;
-      margin: 0 10px;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header>
-    <div class="logo">DatingResearch</div>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="DatingResearch home">DatingResearch</a>
     <nav>
       <a href="#about">About</a>
       <a href="events.html">Events</a>
@@ -125,17 +22,17 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero app-panel">
       <h1>Welcome to DatingResearch</h1>
       <p>
         A thoughtful approach to dating, relationships, and meaningful
         connections. Learn about our platform, our policies, and the
         principles that guide our community.
       </p>
-      <a class="button" href="#about">Learn More</a>
+      <a class="button" href="#about">Learn More <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="section" id="about">
+    <section class="section app-panel" id="about">
       <h2>About DatingResearch</h2>
       <p>
         DatingResearch is designed to support a more thoughtful
@@ -144,7 +41,7 @@
       </p>
     </section>
 
-    <section class="section">
+    <section class="section app-panel">
       <h2>Information and Resources</h2>
       <p>Explore our policies and learn more about DatingResearch.</p>
 
@@ -157,7 +54,7 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <p>© 2026 DatingResearch. All rights reserved.</p>
     <p>
       <a href="privacy.html">Privacy</a>
