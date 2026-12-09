@@ -510,30 +510,55 @@ main {
   gap: 20px; margin-top: 30px;
 }
 .pillar-card {
-  position: relative; min-width: 0; padding: 30px; overflow: hidden;
-  background: var(--surface); border: 1px solid rgba(210,205,218,.85);
-  border-radius: 22px; box-shadow: var(--shadow);
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 15px;
+  align-content: start;
+  min-width: 0;
+  padding: 24px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgba(210,205,218,.85);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
 }
 .pillar-card::before {
   position: absolute; inset: 0 0 auto; height: 5px; content: "";
   background: var(--pillar-accent, var(--accent-a));
 }
-.pillar-number {
-  display: grid; width: 42px; height: 42px; margin-bottom: 18px;
-  place-items: center; color: var(--pillar-ink, var(--green-dark));
-  background: var(--pillar-tint, #e7f5eb); border-radius: 50%;
-  font-size: 16px; font-weight: 850; line-height: 1;
-}
+.pillar-number { display: none; }
 .pillar-icon {
-  display: grid; width: 66px; height: 66px; margin-bottom: 20px;
-  place-items: center; background: var(--pillar-tint, #e7f5eb);
-  border-radius: 20px; font-size: 32px; line-height: 1;
+  display: grid;
+  grid-column: 1;
+  grid-row: 1;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  place-items: center;
+  background: var(--pillar-tint, #e7f5eb);
+  border-radius: 15px;
+  font-size: 25px;
+  line-height: 1;
 }
 .pillar-card h2 {
-  margin: 0 0 12px; font-size: clamp(20px, 2.2vw, 24px);
-  line-height: 1.25; letter-spacing: -.55px;
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  min-height: 48px;
+  margin: 0;
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.25;
+  letter-spacing: -.55px;
 }
-.pillar-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.75; }
+.pillar-card p {
+  grid-column: 1 / -1;
+  margin: 15px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
 .pillar-green { --pillar-accent: #159447; --pillar-tint: #e7f5eb; --pillar-ink: #08733a; }
 .pillar-purple { --pillar-accent: #9b79bb; --pillar-tint: #f0eaf6; --pillar-ink: #72518f; }
 .pillar-gold { --pillar-accent: #d99b32; --pillar-tint: #fbf1df; --pillar-ink: #966414; }
@@ -562,6 +587,6 @@ main {
   .inner-hero { padding: 44px 22px; }
   .about-intro { margin: 42px auto 24px; }
   .pillar-grid { grid-template-columns: 1fr; gap: 15px; }
-  .pillar-card { padding: 25px; }
+  .pillar-card { padding: 22px; }
   .closing-panel { padding: 42px 24px; }
 }
