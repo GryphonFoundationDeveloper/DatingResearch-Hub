@@ -718,3 +718,43 @@ main {
   .contact-card { flex-direction:column; }
   .website-info { align-items:flex-start; }
 }
+
+
+/* DatingResearch event system additions */
+.events-page .event-chip { display:block; margin-top:7px; padding:6px 7px; border-radius:9px; background:#f1eafa; color:#5d4389; font-size:11px; line-height:1.35; text-decoration:none; overflow-wrap:anywhere; }
+.events-page .event-chip:hover { background:#e8ddf7; }
+.events-page .event-list-card { display:grid; grid-template-columns:150px 1fr; gap:18px; margin:14px 0; padding:16px; border:1px solid var(--line); border-radius:18px; background:#fff; box-shadow:0 8px 24px rgba(60,45,85,.06); }
+.events-page .event-list-card img { width:100%; height:112px; object-fit:cover; border-radius:13px; background:#f4f0f8; }
+.events-page .event-list-card h3 { margin:0 0 7px; }
+.events-page .event-list-card p { margin:5px 0; color:var(--muted); }
+.events-page .event-list-card a { color:var(--purple,#7052a3); font-weight:800; }
+.event-detail-main,.admin-main { width:min(1040px,calc(100% - 40px)); margin:38px auto 70px; }
+.event-detail-card,.admin-card { padding:clamp(20px,4vw,38px); border:1px solid var(--line); border-radius:24px; background:#fff; box-shadow:0 14px 40px rgba(60,45,85,.08); }
+.event-detail-hero { width:100%; max-height:480px; object-fit:cover; border-radius:18px; background:#f4f0f8; }
+.event-meta-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:22px 0; }
+.event-meta-item { padding:14px; border-radius:14px; background:#f7f5fa; }
+.event-meta-item strong { display:block; margin-bottom:4px; }
+.admin-main { max-width:900px; }
+.admin-card + .admin-card { margin-top:20px; }
+.admin-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.admin-form .field { display:grid; gap:7px; }
+.admin-form .field.full { grid-column:1/-1; }
+.admin-form label { color:var(--muted); font-weight:750; font-size:13px; }
+.admin-form input,.admin-form select,.admin-form textarea { width:100%; padding:12px 13px; border:1px solid var(--line); border-radius:12px; font:inherit; background:#fff; color:inherit; }
+.admin-form textarea { min-height:120px; resize:vertical; }
+.admin-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.admin-actions button,.admin-button { border:0; border-radius:12px; padding:12px 18px; background:var(--green); color:#fff; font-weight:800; cursor:pointer; }
+.admin-actions button.secondary,.admin-button.secondary { background:#eee8f7; color:#5d4389; }
+.admin-actions button.danger { background:#9f3c55; }
+.admin-status { margin:12px 0; padding:12px 14px; border-radius:12px; background:#f1f7f2; color:#315d3d; }
+.admin-event-row { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:13px 0; border-bottom:1px solid var(--line); }
+.admin-event-row strong { display:block; }
+.admin-event-row small { color:var(--muted); }
+.poster-preview { display:block; max-width:260px; max-height:190px; margin-top:10px; border-radius:12px; object-fit:cover; }
+@media(max-width:640px) {
+  .events-page .event-list-card { grid-template-columns:1fr; }
+  .events-page .event-list-card img { height:180px; }
+  .event-meta-grid,.admin-form { grid-template-columns:1fr; }
+  .admin-form .field.full { grid-column:auto; }
+  .admin-event-row { align-items:flex-start; flex-direction:column; }
+}
