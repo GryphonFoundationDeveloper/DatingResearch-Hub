@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore upcoming DatingResearch events in Bellingham, Washington.">
+  <meta name="description" content="Explore upcoming DatingResearch events in Bellingham and beyond.">
   <title>Events | DatingResearch</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,22 +11,17 @@
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="DatingResearch home">DatingResearch</a>
     <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="events.html" aria-current="page">Events</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="safety.html">Safety</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html">Home</a><a href="about.html">About</a>
+      <a href="events.html" aria-current="page">Events</a><a href="privacy.html">Privacy</a>
+      <a href="safety.html">Safety</a><a href="contact.html">Contact</a>
     </nav>
   </header>
-
   <main class="events-main">
     <section class="hero app-panel events-hero">
       <p class="eyebrow">MEET IN THE REAL WORLD</p>
       <h1>DatingResearch Events</h1>
       <p>Meet people, make connections, and discover in-person experiences. Explore upcoming speed-dating events, social mixers, and more.</p>
     </section>
-
     <section class="events-content" aria-label="Event calendar">
       <div class="events-toolbar">
         <div class="month-controls">
@@ -39,151 +34,30 @@
           <button type="button" id="listView" aria-pressed="false">List</button>
         </div>
       </div>
-
       <div class="filters">
-        <div class="field">
-          <label for="eventType">Event type</label>
+        <div class="field"><label for="eventType">Event type</label>
           <select id="eventType">
             <option value="all">All event types</option>
             <option value="speed-dating">Speed dating</option>
             <option value="social-mixer">Social mixers</option>
             <option value="other">Other events</option>
+            <option value="workshop">Workshops</option>
+            <option value="community">Community events</option>
           </select>
         </div>
-        <div class="field">
-          <label for="eventMonth">Jump to month</label>
-          <input id="eventMonth" type="month">
-        </div>
-        <div class="location"><strong>Initial location:</strong> Bellingham, Washington</div>
+        <div class="field"><label for="eventMonth">Jump to month</label><input id="eventMonth" type="month"></div>
+        <div class="location"><strong>Events location:</strong> Bellingham, Washington and other announced locations</div>
       </div>
-
+      <p id="eventsMessage" class="admin-status" role="status">Loading upcoming events…</p>
       <div class="calendar-wrap" id="calendarPanel">
-        <div class="weekdays" aria-hidden="true">
-          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
-          <div>Thu</div><div>Fri</div><div>Sat</div>
-        </div>
+        <div class="weekdays" aria-hidden="true"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
         <div class="calendar-grid" id="calendarGrid"></div>
-        <div class="empty-state">
-          <div class="empty-mark" aria-hidden="true">✦</div>
-          <h2>No events scheduled yet</h2>
-          <p>We're preparing our first DatingResearch events in Bellingham. Please check back soon for speed dating, social mixers, and other gatherings.</p>
-        </div>
+        <div class="empty-state" id="calendarEmpty" hidden><div class="empty-mark" aria-hidden="true">✦</div><h2>No events scheduled yet</h2><p>We're preparing upcoming DatingResearch events. Please check back soon.</p></div>
       </div>
-
-      <div class="list-wrap" id="listPanel">
-        <div class="list-empty">
-          <div class="empty-mark" aria-hidden="true">✦</div>
-          <strong>No events scheduled yet.</strong>
-          <p>Upcoming events will appear here when they are announced.</p>
-        </div>
-      </div>
+      <div class="list-wrap" id="listPanel"><div id="eventList"></div><div class="list-empty" id="listEmpty" hidden><div class="empty-mark" aria-hidden="true">✦</div><strong>No events scheduled yet.</strong><p>Upcoming events will appear here when announced.</p></div></div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <p>© 2026 DatingResearch. All rights reserved.</p>
-    <p>
-      <a href="index.html">Home</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="safety.html">Safety</a>
-      <a href="contact.html">Contact</a>
-    </p>
-  </footer>
-
-  <script>
-    (() => {
-      const label = document.getElementById('monthLabel');
-      const grid = document.getElementById('calendarGrid');
-      const monthInput = document.getElementById('eventMonth');
-      const calendarPanel = document.getElementById('calendarPanel');
-      const listPanel = document.getElementById('listPanel');
-      const calendarButton = document.getElementById('calendarView');
-      const listButton = document.getElementById('listView');
-
-      let shown = new Date();
-      shown = new Date(shown.getFullYear(), shown.getMonth(), 1);
-
-      function render() {
-        const year = shown.getFullYear();
-        const month = shown.getMonth();
-
-        label.textContent = shown.toLocaleDateString(undefined, {
-          month: 'long',
-          year: 'numeric'
-        });
-        monthInput.value = `${year}-${String(month + 1).padStart(2, '0')}`;
-        grid.innerHTML = '';
-
-        const firstDay = new Date(year, month, 1).getDay();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const daysInPreviousMonth = new Date(year, month, 0).getDate();
-        const cellCount = Math.ceil((firstDay + daysInMonth) / 7) * 7;
-        const today = new Date();
-
-        for (let index = 0; index < cellCount; index++) {
-          const cell = document.createElement('div');
-          cell.className = 'day';
-          let dayNumber;
-
-          if (index < firstDay) {
-            dayNumber = daysInPreviousMonth - firstDay + index + 1;
-            cell.classList.add('muted');
-          } else if (index >= firstDay + daysInMonth) {
-            dayNumber = index - firstDay - daysInMonth + 1;
-            cell.classList.add('muted');
-          } else {
-            dayNumber = index - firstDay + 1;
-            if (
-              year === today.getFullYear() &&
-              month === today.getMonth() &&
-              dayNumber === today.getDate()
-            ) {
-              cell.classList.add('today');
-            }
-          }
-
-          const number = document.createElement('span');
-          number.className = 'day-number';
-          number.textContent = dayNumber;
-          cell.appendChild(number);
-          grid.appendChild(cell);
-        }
-      }
-
-      document.getElementById('previousMonth').addEventListener('click', () => {
-        shown = new Date(shown.getFullYear(), shown.getMonth() - 1, 1);
-        render();
-      });
-
-      document.getElementById('nextMonth').addEventListener('click', () => {
-        shown = new Date(shown.getFullYear(), shown.getMonth() + 1, 1);
-        render();
-      });
-
-      monthInput.addEventListener('change', () => {
-        if (!monthInput.value) return;
-        const [year, month] = monthInput.value.split('-').map(Number);
-        shown = new Date(year, month - 1, 1);
-        render();
-      });
-
-      calendarButton.addEventListener('click', () => {
-        calendarPanel.style.display = 'block';
-        listPanel.style.display = 'none';
-        calendarButton.setAttribute('aria-pressed', 'true');
-        listButton.setAttribute('aria-pressed', 'false');
-      });
-
-      listButton.addEventListener('click', () => {
-        calendarPanel.style.display = 'none';
-        listPanel.style.display = 'block';
-        calendarButton.setAttribute('aria-pressed', 'false');
-        listButton.setAttribute('aria-pressed', 'true');
-      });
-
-      render();
-    })();
-  </script>
+  <footer class="site-footer"><p>© 2026 DatingResearch. All rights reserved.</p><p><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="safety.html">Safety</a><a href="contact.html">Contact</a></p></footer>
+  <script type="module" src="events.js"></script>
 </body>
 </html>
