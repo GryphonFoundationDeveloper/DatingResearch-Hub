@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Event Manager | DatingResearch</title><link rel="stylesheet" href="styles.css"></head>
+<body><header class="site-header"><a class="logo" href="index.html">DatingResearch</a><nav><a href="index.html">Home</a><a href="events.html">Public Events</a></nav></header>
+<main class="admin-main"><section class="hero app-panel"><p class="eyebrow">PRIVATE ADMIN AREA</p><h1>Event Manager</h1><p>Create events, add posters, and manage publication.</p></section>
+<section class="admin-card" id="loginCard"><h2>Administrator sign in</h2><form id="loginForm" class="admin-form"><div class="field full"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field full"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><div class="field full"><button class="admin-button" type="submit">Sign in</button></div></form><p id="loginMessage" role="status"></p></section>
+<section class="admin-card" id="manager" hidden><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h2>Manage events</h2><p id="roleLabel"></p></div><button class="admin-button secondary" id="signOut" type="button">Sign out</button></div>
+<p class="admin-status" id="adminMessage" role="status"></p>
+<h3>Your events</h3><div id="eventRows"></div>
+<hr style="border:0;border-top:1px solid #e9e4ee;margin:24px 0">
+<h3 id="formHeading">Create a new event</h3>
+<form id="eventForm" class="admin-form">
+<input id="eventId" type="hidden">
+<div class="field full"><label for="title">Event title *</label><input id="title" maxlength="180" required></div>
+<div class="field"><label for="slug">Page address / slug *</label><input id="slug" maxlength="180" required placeholder="summer-social-mixer"></div>
+<div class="field"><label for="eventType">Event type *</label><select id="eventType"><option value="speed-dating">Speed dating</option><option value="social-mixer">Social mixer</option><option value="workshop">Workshop</option><option value="community">Community event</option><option value="other">Other</option></select></div>
+<div class="field full"><label for="description">Description</label><textarea id="description"></textarea></div>
+<div class="field"><label for="startsAt">Start date and time *</label><input id="startsAt" type="datetime-local" required></div>
+<div class="field"><label for="endsAt">End date and time</label><input id="endsAt" type="datetime-local"></div>
+<div class="field"><label for="timezone">Time zone</label><input id="timezone" value="America/Los_Angeles" required></div>
+<div class="field"><label for="venueName">Venue name</label><input id="venueName"></div>
+<div class="field full"><label for="address">Street address</label><input id="address"></div>
+<div class="field"><label for="city">City</label><input id="city" value="Bellingham"></div>
+<div class="field"><label for="region">State / region</label><input id="region" value="Washington"></div>
+<div class="field"><label for="country">Country</label><input id="country" value="United States"></div>
+<div class="field"><label for="onlineUrl">Online event URL</label><input id="onlineUrl" type="url"></div>
+<div class="field full"><label for="poster">Poster or representative image (JPEG, PNG, WebP or GIF; max 10 MB)</label><input id="poster" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><img id="posterPreview" class="poster-preview" alt="Poster preview" hidden></div>
+<div class="field"><label for="registrationUrl">Registration / information URL</label><input id="registrationUrl" type="url"></div>
+<div class="field"><label for="priceLabel">Price label</label><input id="priceLabel" placeholder="Free, $15, etc."></div>
+<div class="field"><label for="ageRequirement">Age requirement</label><input id="ageRequirement" placeholder="e.g. 18+"></div>
+<div class="field full"><label for="accessibility">Accessibility information</label><textarea id="accessibility"></textarea></div>
+<div class="admin-actions field full"><button type="submit" id="saveDraft">Save draft</button><button type="button" class="secondary" id="publishEvent">Save &amp; publish</button><button type="button" class="secondary" id="cancelEdit">Clear form</button></div>
+</form></section></main>
+<footer class="site-footer"><p>© 2026 DatingResearch. All rights reserved.</p></footer><script type="module" src="event-admin.js"></script></body></html>
