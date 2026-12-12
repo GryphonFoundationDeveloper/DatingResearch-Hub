@@ -34,6 +34,7 @@ if(role==="primary"){const del=document.createElement("button");del.className="a
 if(!confirm(`Delete “${e.title}”? This cannot be undone.`))return;
 const {error}=await supabase.from("events").delete().eq("id",e.id);
 if(error){say("Could not delete event: "+error.message);return;}
+if($("eventId").value===e.id)reset();
 if(e.image_path){
 const {error:storageError}=await supabase.storage.from("event-posters").remove([e.image_path]);
 if(storageError){say("Event deleted, but its poster could not be removed from Storage: "+storageError.message);await loadEvents();return;}
