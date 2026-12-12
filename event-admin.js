@@ -22,7 +22,17 @@ await loadEvents();
 };
 actions.append(unpublish);
 }
-if(role==="primary"){const del=document.createElement("button");del.className="admin-button";del.style.marginLeft="8px";del.textContent="Delete";del.type="button";del.onclick=async()=>{if(!confirm(`Delete “${e.title}”? This cannot be undone.`))return;const {error}=await supabase.from("events").delete().eq("id",e.id);if(error)say(error.message);else{say("Event deleted.");await loadEvents();}};actions.append(del);}row.append(info,actions);root.append(row);});}
+if(role==="primary"){const del=document.createElement("button");del.className="admin-button";del.style.marginLeft="8px";del.textContent="Delete";del.type="button";del.onclick=async()=>{
+if(!confirm(`Delete “${e.title}”? This cannot be undone.`))return;
+const {error}=await supabase.from("events").delete().eq("id",e.id);
+if(error){say("Could not delete event: "+error.message);return;}
+if(e.image_path){
+const {error:storageError}=await supabase.storage.from("event-posters").remove([e.image_path]);
+if(storageError){say("Event deleted, but its poster could not be removed from Storage: "+storageError.message);await loadEvents();return;}
+}
+say(e.image_path?"Event and its poster deleted.":"Event deleted.");
+await loadEvents();
+};actions.append(del);}row.append(info,actions);root.append(row);});}
 async function showSession(){const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;if(!user){$("loginCard").hidden=false;$("manager").hidden=true;return;}const {data:admin,error}=await supabase.from("event_admins").select("role").eq("user_id",user.id).maybeSingle();if(error||!admin){await supabase.auth.signOut();$("loginMessage").textContent="This account is not authorized to manage events.";return;}role=admin.role;$("loginCard").hidden=true;$("manager").hidden=false;$("roleLabel").textContent=role==="primary"?"Primary administrator — full event controls":"Secondary administrator — can create/edit drafts and upload posters; publishing and deletion are reserved for the primary administrator."; $("publishEvent").hidden=role!=="primary";await loadEvents();}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginMessage").textContent="Signing in…";const {error}=await supabase.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("loginMessage").textContent=error.message;return;}await showSession();});
 $("signOut").addEventListener("click",async()=>{await supabase.auth.signOut();role=null;user=null;reset();await showSession();});
