@@ -6,19 +6,24 @@ const slugify=s=>s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").re
 const toLocal=v=>{if(!v)return"";const d=new Date(v);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16);};
 function reset(){ $("eventForm").reset();$("eventId").value="";editingStatus="draft";$("formHeading").textContent="Create a new event";$("posterPreview").hidden=true;currentImagePath=null;$("timezone").value="America/Los_Angeles";$("city").value="Bellingham";$("region").value="Washington";$("country").value="United States"; }
 function fill(e){editingStatus=e.status;$("eventId").value=e.id;$("title").value=e.title;$("slug").value=e.slug;$("eventType").value=e.event_type;$("description").value=e.description||"";$("startsAt").value=toLocal(e.starts_at);$("endsAt").value=toLocal(e.ends_at);$("timezone").value=e.timezone||"America/Los_Angeles";$("venueName").value=e.venue_name||"";$("address").value=e.address||"";$("city").value=e.city||"";$("region").value=e.region||"";$("country").value=e.country||"United States";$("onlineUrl").value=e.online_url||"";$("registrationUrl").value=e.registration_url||"";$("priceLabel").value=e.price_label||"";$("ageRequirement").value=e.age_requirement||"";$("accessibility").value=e.accessibility||"";currentImagePath=e.image_path||null;if(currentImagePath){$("posterPreview").src=supabase.storage.from("event-posters").getPublicUrl(currentImagePath).data.publicUrl;$("posterPreview").hidden=false;}else $("posterPreview").hidden=true;$("formHeading").textContent="Edit event";window.scrollTo({top:$("eventForm").getBoundingClientRect().top+scrollY-30,behavior:"smooth"});}
-async function loadEvents(){const {data,error}=await supabase.from("events").select("*").order("starts_at",{ascending:true});if(error){say(error.message);return;}const root=$("eventRows");root.replaceChildren();if(!data.length){root.textContent="No events yet.";return;}data.forEach(e=>{const row=document.createElement("div");row.className="admin-event-row";const info=document.createElement("div"),title=document.createElement("strong"),sub=document.createElement("small");title.textContent=e.title;sub.textContent=`${e.status.toUpperCase()} · ${new Date(e.starts_at).toLocaleString()}`;info.append(title,sub);const actions=document.createElement("div");const edit=document.createElement("button");edit.className="admin-button secondary";edit.textContent="Edit";edit.type="button";edit.onclick=()=>fill(e);actions.append(edit);if(role==="primary"){const del=document.createElement("button");del.className="admin-button";del.style.marginLeft="8px";del.textContent="Delete";del.type="button";del.onclick=async()=>{if(!confirm(`Delete “${e.title}”? This cannot be undone.`))return;const {error}=await supabase.from("events").delete().eq("id",e.id);if(error)say(error.message);else{say("Event deleted.");await loadEvents();}};actions.append(del);}row.append(info,actions);root.append(row);});}
+async function loadEvents(){const {data,error}=await supabase.from("events").select("*").order("starts_at",{ascending:true});if(error){say(error.message);return;}const root=$("eventRows");root.replaceChildren();if(!data.length){root.textContent="No events yet.";return;}data.forEach(e=>{const row=document.createElement("div");row.className="admin-event-row";const info=document.createElement("div"),title=document.createElement("strong"),sub=document.createElement("small");title.textContent=e.title;sub.textContent=`${e.status.toUpperCase()} · ${new Date(e.starts_at).toLocaleString()}`;info.append(title,sub);const actions=document.createElement("div");const edit=document.createElement("button");edit.className="admin-button secondary";edit.textContent="Edit";edit.type="button";edit.onclick=()=>fill(e);actions.append(edit);
+if(role==="primary" && e.status==="published"){
+const unpublish=document.createElement("button");
+unpublish.className="admin-button secondary";
+unpublish.style.marginLeft="8px";
+unpublish.textContent="Unpublish";
+unpublish.type="button";
+unpublish.onclick=async()=>{
+if(!confirm(`Unpublish “${e.title}”? It will remain saved as a draft and disappear from the public events page.`))return;
+const {error}=await supabase.from("events").update({status:"draft",updated_by:user.id}).eq("id",e.id);
+if(error){say("Could not unpublish event: "+error.message);return;}
+say("Event unpublished and saved as a draft.");
+await loadEvents();
+};
+actions.append(unpublish);
+}
+if(role==="primary"){const del=document.createElement("button");del.className="admin-button";del.style.marginLeft="8px";del.textContent="Delete";del.type="button";del.onclick=async()=>{if(!confirm(`Delete “${e.title}”? This cannot be undone.`))return;const {error}=await supabase.from("events").delete().eq("id",e.id);if(error)say(error.message);else{say("Event deleted.");await loadEvents();}};actions.append(del);}row.append(info,actions);root.append(row);});}
 async function showSession(){const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;if(!user){$("loginCard").hidden=false;$("manager").hidden=true;return;}const {data:admin,error}=await supabase.from("event_admins").select("role").eq("user_id",user.id).maybeSingle();if(error||!admin){await supabase.auth.signOut();$("loginMessage").textContent="This account is not authorized to manage events.";return;}role=admin.role;$("loginCard").hidden=true;$("manager").hidden=false;$("roleLabel").textContent=role==="primary"?"Primary administrator — full event controls":"Secondary administrator — can create/edit drafts and upload posters; publishing and deletion are reserved for the primary administrator."; $("publishEvent").hidden=role!=="primary";await loadEvents();}
-$("forgotPassword").addEventListener("click",async e=>{
- e.preventDefault();
- const email=$("email").value.trim();
- if(!email){$("loginMessage").textContent="Enter your admin email address first, then select Forgot your password?.";return;}
- $("loginMessage").textContent="Sending password-reset email…";
- const redirectTo=`${window.location.origin}/reset-password.html`;
- const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});
- $("loginMessage").textContent=error
-   ? "Could not send the reset email: "+error.message
-   : "If an account exists for that email, Supabase will send a password-reset link. Check your inbox and spam folder.";
-});
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginMessage").textContent="Signing in…";const {error}=await supabase.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){$("loginMessage").textContent=error.message;return;}await showSession();});
 $("signOut").addEventListener("click",async()=>{await supabase.auth.signOut();role=null;user=null;reset();await showSession();});
 $("title").addEventListener("input",()=>{if(!$("eventId").value)$("slug").value=slugify($("title").value);});
