@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Event QR Display | DatingResearch</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 35px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 0;
+    }
+
+    button, select, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-weight: 600;
+    }
+
+    .secondary-button {
+      background: #374151;
+      color: white;
+    }
+
+    .primary-button {
+      background: #2563eb;
+      color: white;
+    }
+
+    .card {
+      background: #1f2937;
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid #4b5563;
+      background: #111827;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .message {
+      color: #d1d5db;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+
+    .error {
+      color: #fca5a5;
+    }
+
+    .event-title {
+      font-size: 30px;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .event-status {
+      text-align: center;
+      color: #9ca3af;
+      margin-bottom: 24px;
+    }
+
+    .qr-frame {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      width: min(100%, 440px);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 440px;
+    }
+
+    #qrCode img,
+    #qrCode canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .qr-placeholder {
+      color: #374151;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .countdown {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 24px;
+    }
+
+    .instructions {
+      text-align: center;
+      color: #d1d5db;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .event-title {
+        font-size: 23px;
+      }
+
+      .qr-frame {
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <h1>DatingResearch QR Display</h1>
+      <button
+        id="signOut"
+        class="secondary-button hidden"
+        type="button">
+        Sign out
+      </button>
+    </header>
+
+    <!-- LOGIN -->
+    <section id="loginCard" class="card">
+      <h2>Administrator sign in</h2>
+
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="username"
+          required>
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          required>
+
+        <button class="primary-button" type="submit">
+          Sign in
+        </button>
+      </form>
+
+      <p id="loginMessage" class="message"></p>
+    </section>
+
+    <!-- EVENT SELECTOR -->
+    <section id="manager" class="card hidden">
+      <h2>Select an event</h2>
+
+      <p id="roleLabel" class="message"></p>
+
+      <label for="eventSelect">Available events</label>
+      <select id="eventSelect">
+        <option value="">Choose an event</option>
+      </select>
+
+      <p id="managerMessage" class="message"></p>
+
+      <div id="sessionControls" class="toolbar hidden">
+        <button
+          id="activateSession"
+          class="primary-button hidden"
+          type="button">
+          Activate QR session
+        </button>
+
+        <button
+          id="deactivateSession"
+          class="secondary-button hidden"
+          type="button">
+          Deactivate QR session
+        </button>
+
+        <button
+          id="showQr"
+          class="primary-button hidden"
+          type="button">
+          Display QR code
+        </button>
+      </div>
+    </section>
+
+    <!-- QR DISPLAY -->
+    <section id="qrCard" class="card hidden">
+      <h2 id="eventTitle" class="event-title">
+        Event QR Code
+      </h2>
+
+      <p id="eventStatus" class="event-status"></p>
+
+      <div class="qr-frame">
+        <div id="qrCode">
+          <p class="qr-placeholder">
+            Your event QR code will appear here.
+          </p>
+        </div>
+      </div>
+
+      <p id="countdown" class="countdown">
+        Waiting for QR code…
+      </p>
+
+      <p class="instructions">
+        Open DatingResearch on your phone and scan this
+        code to verify your attendance.
+      </p>
+
+      <p id="qrMessage" class="message"></p>
+
+      <div class="toolbar">
+        <button
+          id="refreshQr"
+          class="primary-button"
+          type="button">
+          Refresh QR code
+        </button>
+
+        <button
+          id="backToEvents"
+          class="secondary-button"
+          type="button">
+          Back to events
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="./event-qr.js"></script>
+</body>
+</html>
